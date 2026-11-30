@@ -11,6 +11,7 @@ import 'package:web_trail/components/header.dart' as _header;
 import 'package:web_trail/components/partners.dart' as _partners;
 import 'package:web_trail/constants/theme.dart' as _theme;
 import 'package:web_trail/pages/contactus_page.dart' as _contactus_page;
+import 'package:web_trail/pages/donate_page.dart' as _donate_page;
 import 'package:web_trail/pages/history_page.dart' as _history_page;
 import 'package:web_trail/pages/home_page.dart' as _home_page;
 
@@ -39,6 +40,7 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._header.Header.styles,
     ..._partners.Partners.styles,
     ..._contactus_page.ContactUsPage.styles,
+    ..._donate_page.DonatePage.styles,
     ..._history_page.HistoryPage.styles,
     ..._home_page.HomePage.styles,
   ],

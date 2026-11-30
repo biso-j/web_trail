@@ -4,7 +4,6 @@ import 'package:jaspr/jaspr.dart';
 class Partners extends StatelessComponent {
   const Partners({super.key});
 
-  // Edit this list: file name + partner name (used as alt text)
   static const _logos = [
     ('columbia.webp', 'Columbia Presbyterian Church'),
     ('Impact Logo.svg', 'Impact'),
@@ -79,13 +78,13 @@ class Partners extends StatelessComponent {
     }),
     css('.partners-track::-webkit-scrollbar').styles(raw: {'display': 'none'}),
     css('.partner-item').styles(raw: {
-      'flex': '0 0 25%', // 4 logos visible; use 33.333% for 3
+      'flex': '0 0 25%', 
       'box-sizing': 'border-box',
-      'padding': '0 20px',
+      'padding': '0 12px',
       'display': 'flex',
       'align-items': 'center',
       'justify-content': 'center',
-      'height': '180px',
+      'height': '110px',
       'scroll-snap-align': 'start',
     }),
     css('.partner-item img').styles(raw: {
@@ -97,12 +96,16 @@ class Partners extends StatelessComponent {
       'display': 'flex',
       'justify-content': 'center',
       'gap': '20px',
-      'margin-top': '30px',
+      'margin-top': '10px',
     }),
     css('.partners-arrow').styles(raw: {
       'width': '60px',
       'height': '60px',
       'border': '0',
+      'display': 'flex',
+      'align-items': 'center',
+      'justify-content': 'center',
+      'line-height': '1',
       'border-radius': '50%',
       'background': '#b9b573',
       'color': 'white',
