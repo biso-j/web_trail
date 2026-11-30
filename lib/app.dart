@@ -17,10 +17,10 @@ class App extends StatelessComponent {
     return div([
       const Header(),
       Router(routes: [
-        Route(path: '/', title: 'Streams International Foundation', builder: (context, state) => const HomePage()),
-        Route(path: '/history', title: 'History', builder: (context, state) => const HistoryPage()),
-        Route(path: '/contactus', title: 'Contact us', builder: (context, state) => const ContactUsPage()),
-        Route(path: '/donate', title: 'Donate', builder: (context, state) => const DonatePage()),
+        Route(path: '/', title: 'Home - Streams International Foundation', builder: (context, state) => const HomePage()),
+        Route(path: '/history', title: 'History - Streams International Foundation', builder: (context, state) => const HistoryPage()),
+        Route(path: '/contactus', title: 'Contact us - Streams International Foundation', builder: (context, state) => const ContactUsPage()),
+        Route(path: '/donate', title: 'Donate - Streams International Foundation', builder: (context, state) => const DonatePage()),
       ]),
       const Footer(),
     ]);

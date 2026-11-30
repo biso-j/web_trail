@@ -46,7 +46,7 @@ void main() {
     ],
     head: [
       // The generated flutter manifest and bootstrap script.
-      link(rel: 'icon', type: 'image/svg+xml', href: '/images/Icon SLW.svg'),
+      link(rel: 'icon', type: 'image/svg+xml', href: 'images/Icon SLW.svg'),
       script(src: "flutter_bootstrap.js", async: true),
       
     ],
