@@ -42,5 +42,11 @@ class Footer extends StatelessComponent {
     css('.site-footer h3').styles(raw: {'margin': '0 0 12px', 'font-size': '26px'}),
     css('.site-footer p').styles(raw: {'margin': '0', 'font-size': '13px'}),
     css('.site-footer a').styles(raw: {'color': 'white', 'text-decoration': 'none'}),
+
+    css.media(MediaQuery.screen(maxWidth: 600.px), [
+    css('.site-footer').styles(raw: {'padding': '100px 16px 40px'}),
+    css('.site-footer::before').styles(raw: {'height': '50px'}),
+    css('.site-footer h3').styles(raw: {'font-size': '22px'}),
+    ]),
   ];
 }

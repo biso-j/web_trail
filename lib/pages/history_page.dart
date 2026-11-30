@@ -33,7 +33,7 @@ class HistoryPage extends StatelessComponent {
           p([Component.text('Then in 2008, the first Tyrannus Missionary School opened in Sudan, training and sending Sudanese missionaries to the forgotten corners of Sudan, North Africa, and the Middle East.')]),
         ]),
         div(classes: 'early-years-img', [
-          img(src: './images/early-years.jpg', alt: 'The early years'),
+          img(src: '/images/early-years.jpg', alt: 'The early years'),
         ]),
       ]),
 
@@ -46,14 +46,14 @@ class HistoryPage extends StatelessComponent {
           p([Component.text('Tyrannus continues to grow as church leaders across regions embrace the vision and open doors to the unreached.')]),
         ]),
         div(classes: 'the-present-img', [
-          img(src: './images/the-present.jpg', alt: 'The Present'),
+          img(src: '/images/the-present.jpg', alt: 'The Present'),
         ]),
       ]),
 
       section(classes: 'what-next',[
         h2([Component.text('What Is Next?')]),
         p([Component.text('Streams hopes to start schools in the rest of Africa, and now praying about Asia and Europe (to reach the millions of refugees there) and any other country in Africa or the Middle East where doors are opened.')]),
-        img(src: './images/what-next.jpg', alt: 'What Is Next'),
+        img(src: '/images/what-next.jpg', alt: 'What Is Next'),
       ]),
       
       const Form(),
@@ -169,11 +169,34 @@ class HistoryPage extends StatelessComponent {
     }),
     css('.what-next img').styles(raw: {
       'display': 'block',
-      'width': '130%',
+      'width': '100%',
       'max-width': '720px',
       'height': 'auto',
       'margin': '0 auto',
     }),
+
+        css.media(MediaQuery.screen(maxWidth: 900.px), [
+      css('.history-title h1').styles(raw: {'font-size': '44px'}),
+      css('.history-intro p').styles(raw: {'font-size': '26px'}),
+      css('.early-years, .the-present').styles(raw: {
+        'flex-direction': 'column',
+        'align-items': 'stretch',
+        'padding': '30px 24px',
+      }),
+      css('.early-years-box, .the-present-box').styles(raw: {'flex': 'none', 'margin-right': '0'}),
+      css('.early-years-img, .the-present-img').styles(raw: {'margin-top': '16px'}),
+      css('.what-next h2').styles(raw: {'font-size': '38px'}),
+      css('.what-next p').styles(raw: {'font-size': '24px'}),
+    ]),
+    css.media(MediaQuery.screen(maxWidth: 600.px), [
+      css('.history-title').styles(raw: {'min-height': '240px', 'padding': '40px 16px'}),
+      css('.history-title h1').styles(raw: {'font-size': '32px'}),
+      css('.history-intro').styles(raw: {'padding': '36px 20px'}),
+      css('.history-intro p').styles(raw: {'font-size': '20px'}),
+      css('.early-years-box h2, .the-present-box h2').styles(raw: {'font-size': '28px'}),
+      css('.what-next h2').styles(raw: {'font-size': '30px'}),
+      css('.what-next p').styles(raw: {'font-size': '19px', 'margin-bottom': '30px'}),
+    ]),
 
   ];
 }

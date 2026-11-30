@@ -210,5 +210,30 @@ class HomePage extends StatelessComponent {
       'border-radius': '8px',
       'cursor': 'pointer',
     }),
+
+    css.media(MediaQuery.screen(maxWidth: 900.px), [
+    css('.challenge').styles(raw: {
+        'flex-direction': 'column',
+        'align-items': 'stretch',
+        'gap': '28px',
+        'padding': '40px 24px 40px',
+      }),
+    css('.challenge-text, .challenge-media').styles(raw: {'flex': 'none', 'width': '100%'}),
+    css('.challenge-text h1').styles(raw: {'font-size': '40px'}),
+    css('.challenge-text p').styles(raw: {'font-size': '20px'}),
+    css('.hero-banner').styles(raw: {'padding': '110px 20px', 'min-height': '420px'}),
+    css('.hero-banner::before, .hero-banner::after').styles(raw: {'height': '60px'}),
+    css('.hero-card h2').styles(raw: {'font-size': '26px'}),
+    ]),
+    css.media(MediaQuery.screen(maxWidth: 600.px), [
+    css('.challenge-text h1').styles(raw: {'font-size': '32px', 'letter-spacing': '1px'}),
+    css('.challenge-text p').styles(raw: {'font-size': '18px'}),
+    css('.hero-banner').styles(raw: {'padding': '90px 16px', 'min-height': '360px'}),
+    css('.hero-card').styles(raw: {'padding': '24px 20px', 'border-radius': '24px'}),
+    css('.hero-card h2').styles(raw: {'font-size': '20px', 'margin-bottom': '18px'}),
+    css('.text-section').styles(raw: {'padding': '40px 20px 20px'}),
+    css('.text-section h2').styles(raw: {'font-size': '28px'}),
+    css('.text-section p').styles(raw: {'font-size': '17px'}),
+    ]),
   ];
 }

@@ -7,14 +7,14 @@ class Header extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return nav(classes: 'navbar', [
-      a(classes: 'logo', href: '', [img(src: 'images/slw_logo.svg')]),
+      a(classes: 'logo', href: '/', [img(src: '/images/slw_logo.svg')]),
       div(classes: 'nav-links', [
-        a(href: '', [Component.text('Home')]),
+        a(href: '/', [Component.text('Home')]),
         div(classes: 'dropdown', [
           span([Component.text('About ▾')]),
           div(classes: 'dropdown-menu', [
-            a(href: 'history', [Component.text('History')]),
-            a(href: 'contactus', [Component.text('Contact us')]),
+            a(href: '/history', [Component.text('History')]),
+            a(href: '/contactus', [Component.text('Contact us')]),
           ]),
         ]),
         a(classes: 'donate-btn', href: 'donate', [Component.text('DONATE')]),
@@ -64,5 +64,16 @@ class Header extends StatelessComponent {
       'border-radius': '8px',
       'font-size': '16px',
     }),
+        css.media(MediaQuery.screen(maxWidth: 900.px), [
+      css('.navbar').styles(raw: {'padding': '8px 20px'}),
+    ]),
+    css.media(MediaQuery.screen(maxWidth: 600.px), [
+    css('.navbar').styles(raw: {'grid-template-columns': '1fr', 'justify-items': 'center', 'row-gap': '6px'}),
+    css('.navbar .logo').styles(raw: {'justify-self': 'center'}),
+    css('.nav-links').styles(raw: {'gap': '16px'}),
+    css('.nav-links a, .dropdown > span').styles(raw: {'font-size': '16px'}),
+    css('.donate-btn').styles(raw: {'padding': '8px 16px', 'font-size': '14px'}),
+    css('.dropdown-menu').styles(raw: {'left': '50%', 'transform': 'translateX(-50%)'}),
+    ]),
   ];
 }

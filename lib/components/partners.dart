@@ -39,7 +39,7 @@ class Partners extends StatelessComponent {
       div(id: 'partners-track', classes: 'partners-track', [
         for (final logo in _logos)
           div(classes: 'partner-item', [
-            img(src: 'images/partners/${logo.$1}', alt: logo.$2),
+            img(src: '/images/partners/${logo.$1}', alt: logo.$2),
           ]),
       ]),
       div(classes: 'partners-arrows', [
@@ -109,5 +109,16 @@ class Partners extends StatelessComponent {
       'font-size': '28px',
       'cursor': 'pointer',
     }),
+    css.media(MediaQuery.screen(maxWidth: 900.px), [
+    css('.partners h2').styles(raw: {'font-size': '36px'}),
+    css('.partner-item').styles(raw: {'flex': '0 0 33.333%'}),
+    ]),
+    css.media(MediaQuery.screen(maxWidth: 600.px), [
+    css('.partners').styles(raw: {'padding': '30px 16px 40px'}),
+    css('.partners h2').styles(raw: {'font-size': '28px', 'margin-bottom': '20px'}),
+    css('.partner-item').styles(raw: {'flex': '0 0 50%', 'height': '130px', 'padding': '0 12px'}),
+    css('.partner-item img').styles(raw: {'max-height': '80px'}),
+    css('.partners-arrow').styles(raw: {'width': '48px', 'height': '48px', 'font-size': '22px'}),
+    ]),
   ];
 }

@@ -20,7 +20,7 @@ class ContactUsPage extends StatelessComponent {
     return section(classes: 'contact', [
       // Left: tall photo
       div(classes: 'contact-img', [
-        img(src: './images/contact-us.jpg', alt: 'Contact us'),
+        img(src: '/images/contact-us.jpg', alt: 'Contact us'),
       ]),
 
       // Right: form
@@ -102,7 +102,7 @@ class ContactUsPage extends StatelessComponent {
       'font-size': '16px',
       'color': '#1d4d4f',
       'background-color': '#f1eecf',
-      'border': '1.5px solid#a59a3b',
+      'border': '1.5px solid #a59a3b',
       'border-radius': '10px',
       'outline': 'none',
     }),
@@ -143,5 +143,13 @@ class ContactUsPage extends StatelessComponent {
       'border-radius': '10px',
       'cursor': 'pointer',
     }),
+
+        css.media(MediaQuery.screen(maxWidth: 900.px), [
+      css('.contact').styles(raw: {'grid-template-columns': '1fr', 'gap': '30px', 'padding': '40px 24px 70px'}),
+      css('.contact-img img').styles(raw: {'height': '280px', 'min-height': '280px'}),
+    ]),
+    css.media(MediaQuery.screen(maxWidth: 600.px), [
+      css('.contact-row').styles(raw: {'flex-direction': 'column'}),
+    ]),
   ];
 }

@@ -62,5 +62,12 @@ class Form extends StatelessComponent {
       'border-radius': '10px',
       'cursor': 'pointer',
     }),
+
+    css.media(MediaQuery.screen(maxWidth: 600.px), [
+    css('.signup').styles(raw: {'padding': '40px 20px 90px'}),
+    css('.signup h2').styles(raw: {'font-size': '22px', 'margin-bottom': '24px'}),
+    css('.signup-form input').styles(raw: {'width': '100%', 'padding': '16px 18px'}),
+    css('.signup-form button').styles(raw: {'width': '100%', 'padding': '16px 0'}),
+    ]),
   ];
 }
