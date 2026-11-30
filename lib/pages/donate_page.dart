@@ -78,7 +78,7 @@ class DonatePage extends StatelessComponent {
       ]),
 
       div(classes: 'wave-line', []),
-
+      div(classes: 'wave-line wave-to-blue', []),
       // Other Ways To Help 
       section(classes: 'help', [
         h2([Component.text('Other Ways To Help')]),
@@ -93,6 +93,7 @@ class DonatePage extends StatelessComponent {
           ]),
         ]),
       ]),
+      div(classes: 'wave-line wave-from-blue', []),
 
       div(classes: 'wave-line', []),
 
@@ -111,10 +112,14 @@ class DonatePage extends StatelessComponent {
       ]),
     ]);
   }
-
-  static const _wave =
+    static const _wave =
       "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,55 C300,0 600,100 1000,50 C1200,25 1350,40 1440,45' fill='none' stroke='%23a59a3b' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\")";
 
+    static const _waveToBlue =
+      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,55 C300,0 600,100 1000,50 C1200,25 1350,40 1440,45 L1440,100 L0,100 Z' fill='%23bfe0e8'/%3E%3Cpath d='M0,55 C300,0 600,100 1000,50 C1200,25 1350,40 1440,45' fill='none' stroke='%23a59a3b' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\")";
+
+  static const _waveFromBlue =
+      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,55 C300,0 600,100 1000,50 C1200,25 1350,40 1440,45 L1440,0 L0,0 Z' fill='%23bfe0e8'/%3E%3Cpath d='M0,55 C300,0 600,100 1000,50 C1200,25 1350,40 1440,45' fill='none' stroke='%23a59a3b' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\")";
   @css
   static List<StyleRule> get styles => [
     // Banner 
@@ -126,9 +131,12 @@ class DonatePage extends StatelessComponent {
       'padding': '60px 20px',
       'background': "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('./images/top-banner.jpg') center / cover no-repeat",
     }),
-    css('.donate-banner h1').styles(raw: {
+        css('.donate-banner h1').styles(raw: {
+      'max-width': '900px',
       'margin': '0',
-      'font-size': '56px',
+      'font-size': '30px',
+      'line-height': '1.4',
+      'font-weight': '600',
       'text-align': 'center',
       'color': '#f7fdfd',
     }),
@@ -177,6 +185,13 @@ class DonatePage extends StatelessComponent {
     css('.wave-line').styles(raw: {
       'height': '70px',
       'background': '$_wave center / 100% 100% no-repeat, #f7fdfd',
+    }),
+
+        css('.wave-to-blue').styles(raw: {
+      'background': '$_waveToBlue center / 100% 100% no-repeat, #f7fdfd',
+    }),
+    css('.wave-from-blue').styles(raw: {
+      'background': '$_waveFromBlue center / 100% 100% no-repeat, #f7fdfd',
     }),
 
     // Egypt
