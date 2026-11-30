@@ -52,6 +52,9 @@ class Header extends StatelessComponent {
       'font-weight': '600',
       'font-size': '18px',
       'cursor': 'pointer',
+      'text-decoration': 'none',
+      'color': '#1d4d4f',
+      'font-family': 'inherit',
     }),
     css('.dropdown').styles(raw: {'position': 'relative'}),
     css('.dropdown-menu').styles(raw: {
@@ -66,7 +69,7 @@ class Header extends StatelessComponent {
       'box-shadow': '0 8px 24px rgba(0,0,0,0.15)',
     }),
     css('.dropdown:hover .dropdown-menu').styles(raw: {'display': 'block'}),
-    css('.dropdown-menu a').styles(raw: {'display': 'block', 'padding': '10px 18px', 'font-size': '16px'}),
+    css('.dropdown-menu a').styles(raw: {'display': 'block', 'padding': '10px 18px', 'font-size': '18px'}),
     css('.donate-btn').styles(raw: {
       'background': '#a59a3b',
       'color': 'white',
@@ -88,6 +91,8 @@ class Header extends StatelessComponent {
       css('.nav-links').styles(raw: {'gap': '16px'}),
       css('.nav-links a, .dropdown > span').styles(raw: {'font-size': '16px'}),
       css('.donate-btn').styles(raw: {'padding': '8px 16px', 'font-size': '14px'}),
+      css('.nav-links a.donate-btn').styles(raw: {'color': 'white', 'text-decoration': 'none'}),
+      css('.nav-links a:not(.donate-btn):hover, .dropdown > span:hover').styles(raw: {'color': '#2a8c78'}),
       css('.dropdown-menu').styles(raw: {'left': '50%', 'transform': 'translateX(-50%)'}),
     ]),
 
