@@ -73,7 +73,13 @@ class Footer extends StatelessComponent {
       'gap': '24px',
     }),
 
-    css('.social').styles(raw: {'display': 'flex', 'gap': '12px'}),
+    css('.social').styles(raw: {
+      'display': 'flex',
+       'gap': '12px',
+       'position': 'absolute',
+       'right': '45px', 
+       'bottom': '50px',
+       }),
     css('.social-btn').styles(raw: {
       'display': 'block',
       'width': '48px',
