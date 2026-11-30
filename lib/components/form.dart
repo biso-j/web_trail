@@ -20,13 +20,7 @@ class Form extends StatelessComponent {
         input(type: InputType.text, name: 'first_name', attributes: {'placeholder': 'First Name', 'required': ''}),
         input(type: InputType.text, name: 'last_name', attributes: {'placeholder': 'Last Name', 'required': ''}),
         input(type: InputType.email, name: 'email', attributes: {'placeholder': 'Email Address', 'required': ''}),
-        label(classes: 'signup-checkbox', [
-          input(
-            type: InputType.checkbox,
-            name: 'newsletter',
-          ),
-          span([Component.text('Sign up for news and updates')]),
-        ]),
+        button(type: ButtonType.submit, [Component.text(buttonText)]),
       ]),
     ]);
   }
@@ -58,24 +52,6 @@ class Form extends StatelessComponent {
       'border-radius': '4px',
       'background': 'white',
     }),
-
-     css('.signup-checkbox').styles(raw: {
-    'display': 'flex',
-    'align-items': 'center',
-    'gap': '10px',
-    'width': '100%',
-    'justify-content': 'center',
-    'margin-top': '10px',
-  }),
-
-  css('.signup-checkbox input').styles(raw: {
-    'width': '20px',
-    'height': '20px',
-    'padding': '0',
-    'margin': '0',
-    'accent-color': '#a59a3b',
-  }),
-  
     css('.signup-form button').styles(raw: {
       'padding': '0 34px',
       'font-size': '18px',

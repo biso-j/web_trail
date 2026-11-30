@@ -121,16 +121,13 @@ class ContactUsPage extends StatelessComponent {
     // Round checkbox
     css('.contact-check').styles(raw: {'display': 'flex', 'align-items': 'center', 'gap': '10px'}),
     css('.contact-check input').styles(raw: {
-      'appearance': 'none',
+      'appearance': 'auto',
       'width': '22px',
       'height': '22px',
       'margin': '0',
-      'border': '1.5px solid #a59a3b',
-      'border-radius': '50%',
       'background': '#f1eecf',
       'cursor': 'pointer',
     }),
-    css('.contact-check input:checked').styles(raw: {'background': '#2a8c78'}),
 
     css('.contact-submit').styles(raw: {
       'align-self': 'flex-start',
