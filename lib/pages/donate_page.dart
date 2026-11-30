@@ -14,11 +14,15 @@ class DonatePage extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return div([
+    return div(classes: 'donate-page', [
       // Top banner: photo with text, no blur
       section(classes: 'donate-banner', [
-        h1([Component.text('"For you know the grace of our Lord Jesus Christ, that though he was rich,'
-        ' yet for your sake he became poor, so that you by his poverty might become rich." 2 Corinthians 8:9')]),
+        h1([
+          Component.text('"For you know the grace of our Lord Jesus Christ, that though he was rich, '
+              'yet for your sake he became poor, so that you by his poverty might become rich."'),
+          br(),
+          span(classes: 'verse-ref', [Component.text('2 Corinthians 8:9')]),
+        ]),
       ]),
 
       section(classes: 'give', [
@@ -34,7 +38,7 @@ class DonatePage extends StatelessComponent {
           ]),
         ]),
         div(classes: 'give-buttons', [
-          _donateBtn('DONATE FROM THE USA', '#'),  
+          _donateBtn('DONATE FROM THE USA', '#'),
           _donateBtn('DONATE FROM CANADA', '#'),
           _donateBtn('DONATE FROM EUROPE', '#'),
           _donateBtn('DONATE FROM THE UK', '#'),
@@ -77,9 +81,9 @@ class DonatePage extends StatelessComponent {
         ]),
       ]),
 
-      div(classes: 'wave-line', []),
       div(classes: 'wave-line wave-to-blue', []),
-      // Other Ways To Help 
+
+      // Other Ways To Help
       section(classes: 'help', [
         h2([Component.text('Other Ways To Help')]),
         div(classes: 'help-card', [
@@ -88,14 +92,13 @@ class DonatePage extends StatelessComponent {
           p([
             Component.text(
               'If you are interested in receiving our e-newsletter and/or printed newsletters, '
-              'please send your contact information to our US Administrator,Pat Ritacco. ',
+              'please send your contact information to our US Administrator, Pat Ritacco.',
             ),
           ]),
         ]),
       ]),
-      div(classes: 'wave-line wave-from-blue', []),
 
-      div(classes: 'wave-line', []),
+      div(classes: 'wave-line wave-from-blue', []),
 
       // Contact us
       section(classes: 'donate-contact', [
@@ -112,17 +115,21 @@ class DonatePage extends StatelessComponent {
       ]),
     ]);
   }
-    static const _wave =
+
+  static const _wave =
       "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,55 C300,0 600,100 1000,50 C1200,25 1350,40 1440,45' fill='none' stroke='%23a59a3b' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\")";
 
-    static const _waveToBlue =
+  static const _waveToBlue =
       "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,55 C300,0 600,100 1000,50 C1200,25 1350,40 1440,45 L1440,100 L0,100 Z' fill='%23bfe0e8'/%3E%3Cpath d='M0,55 C300,0 600,100 1000,50 C1200,25 1350,40 1440,45' fill='none' stroke='%23a59a3b' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\")";
 
   static const _waveFromBlue =
       "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,55 C300,0 600,100 1000,50 C1200,25 1350,40 1440,45 L1440,0 L0,0 Z' fill='%23bfe0e8'/%3E%3Cpath d='M0,55 C300,0 600,100 1000,50 C1200,25 1350,40 1440,45' fill='none' stroke='%23a59a3b' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E\")";
+
   @css
   static List<StyleRule> get styles => [
-    // Banner 
+    css('.donate-page').styles(raw: {'background': '#f7fdfd'}),
+
+    // Banner
     css('.donate-banner').styles(raw: {
       'min-height': '300px',
       'display': 'flex',
@@ -131,7 +138,7 @@ class DonatePage extends StatelessComponent {
       'padding': '60px 20px',
       'background': "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('./images/top-banner.jpg') center / cover no-repeat",
     }),
-        css('.donate-banner h1').styles(raw: {
+    css('.donate-banner h1').styles(raw: {
       'max-width': '900px',
       'margin': '0',
       'font-size': '30px',
@@ -140,7 +147,14 @@ class DonatePage extends StatelessComponent {
       'text-align': 'center',
       'color': '#f7fdfd',
     }),
+    css('.verse-ref').styles(raw: {
+      'display': 'inline-block',
+      'margin-top': '14px',
+      'font-size': '22px',
+      'font-weight': '400',
+    }),
 
+    // Giving list
     css('.give').styles(raw: {
       'max-width': '760px',
       'margin': '0 auto',
@@ -182,12 +196,12 @@ class DonatePage extends StatelessComponent {
       'border-radius': '8px',
     }),
 
+    // Waves
     css('.wave-line').styles(raw: {
       'height': '70px',
       'background': '$_wave center / 100% 100% no-repeat, #f7fdfd',
     }),
-
-        css('.wave-to-blue').styles(raw: {
+    css('.wave-to-blue').styles(raw: {
       'background': '$_waveToBlue center / 100% 100% no-repeat, #f7fdfd',
     }),
     css('.wave-from-blue').styles(raw: {
@@ -256,13 +270,14 @@ class DonatePage extends StatelessComponent {
 
     // Responsive
     css.media(MediaQuery.screen(maxWidth: 900.px), [
-      css('.donate-banner h1').styles(raw: {'font-size': '44px'}),
+      css('.donate-banner h1').styles(raw: {'font-size': '26px'}),
       css('.donate-contact').styles(raw: {'grid-template-columns': '1fr', 'padding': '30px 24px 70px'}),
       css('.donate-contact-action').styles(raw: {'text-align': 'left'}),
     ]),
     css.media(MediaQuery.screen(maxWidth: 600.px), [
       css('.donate-banner').styles(raw: {'min-height': '220px'}),
-      css('.donate-banner h1').styles(raw: {'font-size': '32px'}),
+      css('.donate-banner h1').styles(raw: {'font-size': '20px'}),
+      css('.verse-ref').styles(raw: {'font-size': '16px'}),
       css('.give li').styles(raw: {'font-size': '18px'}),
       css('.give-buttons').styles(raw: {'grid-template-columns': '1fr'}),
       css('.egypt h2').styles(raw: {'font-size': '32px'}),
