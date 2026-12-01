@@ -31,6 +31,12 @@ class Partners extends StatelessComponent {
       "t.scrollBy({left:-w,behavior:'smooth'});"
       "setTimeout(function(){t._busy=false;},500);";
 
+    static const _arrowLeft =
+      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M12 19l-7-7 7-7'/%3E%3C/svg%3E\")";
+
+    static const _arrowRight =
+      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E\")";
+
   @override
   Component build(BuildContext context) {
     return section(classes: 'partners', [
@@ -41,16 +47,16 @@ class Partners extends StatelessComponent {
             img(src: 'images/partners/${logo.$1}', alt: logo.$2),
           ]),
       ]),
-      div(classes: 'partners-arrows', [
+            div(classes: 'partners-arrows', [
         button(
-          classes: 'partners-arrow',
+          classes: 'partners-arrow partners-prev',
           attributes: {'type': 'button', 'aria-label': 'Previous', 'onclick': _prev},
-          [Component.text('←')],
+          [],
         ),
         button(
-          classes: 'partners-arrow',
+          classes: 'partners-arrow partners-next',
           attributes: {'type': 'button', 'aria-label': 'Next', 'onclick': _next},
-          [Component.text('→')],
+          [],
         ),
       ]),
     ]);
@@ -98,20 +104,20 @@ class Partners extends StatelessComponent {
       'gap': '20px',
       'margin-top': '10px',
     }),
-    css('.partners-arrow').styles(raw: {
+        css('.partners-arrow').styles(raw: {
       'width': '60px',
       'height': '60px',
+      'padding': '0',
       'border': '0',
-      'display': 'flex',
-      'align-items': 'center',
-      'justify-content': 'center',
-      'line-height': '1',
       'border-radius': '50%',
-      'background': '#b9b573',
-      'color': 'white',
-      'font-size': '28px',
+      'background-color': '#b9b573',
+      'background-position': 'center',
+      'background-repeat': 'no-repeat',
+      'background-size': '50% 50%',
       'cursor': 'pointer',
     }),
+    css('.partners-prev').styles(raw: {'background-image': _arrowLeft}),
+    css('.partners-next').styles(raw: {'background-image': _arrowRight}),
     css.media(MediaQuery.screen(maxWidth: 900.px), [
     css('.partners h2').styles(raw: {'font-size': '36px'}),
     css('.partner-item').styles(raw: {'flex': '0 0 33.333%'}),

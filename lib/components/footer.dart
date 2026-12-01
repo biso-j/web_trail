@@ -18,7 +18,7 @@ class Footer extends StatelessComponent {
         div(classes: 'social', [
           a(
             classes: 'social-btn social-yt',
-            href: 'https://www.youtube.com/UC9Nif9G-wdeQu7j6qJFpOaw', 
+            href: 'https://www.youtube.com/channel/UC9Nif9G-wdeQu7j6qJFpOaw', 
             attributes: {'target': '_blank', 'rel': 'noopener', 'aria-label': 'YouTube'},
             [],
           ),
@@ -97,6 +97,21 @@ class Footer extends StatelessComponent {
     css('.site-footer').styles(raw: {'padding': '100px 16px 40px'}),
     css('.site-footer::before').styles(raw: {'height': '50px'}),
     css('.site-footer h3').styles(raw: {'font-size': '22px'}),
+    ]),
+
+    css.media(MediaQuery.screen(maxWidth: 800.px), [
+      css('.social').styles(raw: {
+        'position': 'static',
+        'justify-content': 'center',
+        'margin-top': '22px',
+      }),
+    ]),
+    css.media(MediaQuery.screen(maxWidth: 600.px), [
+      css('.social-btn').styles(raw: {
+        'width': '42px',
+        'height': '42px',
+        'background-size': '21px 21px',
+      }),
     ]),
   ];
 }
